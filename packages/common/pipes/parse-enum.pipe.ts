@@ -70,16 +70,14 @@ export class ParseEnumPipe<T = any> implements PipeTransform<T> {
     }
     if (!this.isEnum(value)) {
       throw this.exceptionFactory(
-        'Validation failed (enum string is expected)',
+        `Validation failed. "${value}" is not a valid enum value`,
       );
     }
     return value;
   }
 
   protected isEnum(value: T): boolean {
-    const enumValues = Object.keys(this.enumType as object).map(
-      item => this.enumType[item],
-    );
+    const enumValues = Object.keys(this.enumType as object);
     return enumValues.includes(value);
   }
 }
